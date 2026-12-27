@@ -1,0 +1,2 @@
+proxies:
+  - {name: sk5-hk, type: socks5, server: 47.108.202.229, port: 9125, username: 4860677, password: a15905c45, udp: true}
