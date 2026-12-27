@@ -1,0 +1,23 @@
+proxy-providers:
+  my-nodes:
+    type: http
+    url: "https://cdn.jsdelivr.net/gh/用户名/仓库名@main/nodes.yaml"
+    interval: 3600
+    path: ./providers/nodes.yaml
+    health-check:
+      enable: true
+      url: http://cp.cloudflare.com/generate_204
+      interval: 300
+
+proxy-groups:
+  - name: 主出口
+    type: fallback
+    use: [my-nodes]
+  - name: 负载
+    type: load-balance
+    strategy: consistent-hashing
+    use: [my-nodes]
+
+rules:
+  - GEOIP,CN,DIRECT
+  - MATCH,主出口
