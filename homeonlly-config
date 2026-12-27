@@ -1,7 +1,7 @@
 proxy-providers:
   my-nodes:
     type: http
-    url: "https://cdn.jsdelivr.net/gh/用户名/仓库名@main/nodes.yaml"
+    url: "https://raw.githubusercontent.com/lqy216/DOMAIN/refs/heads/main/homeonly-pw"
     interval: 3600
     path: ./providers/nodes.yaml
     health-check:
